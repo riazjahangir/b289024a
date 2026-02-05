@@ -22,7 +22,6 @@ def payload(name, email, profile, run_id):
 
 
 if __name__ == "__main__":
-    print(sys.argv)
     name, email, profile, url, run_id = sys.argv[1:]
     SECRET = os.environ["SECRET"]
 
@@ -30,8 +29,6 @@ if __name__ == "__main__":
     hmac_obj = hmac.new(
         SECRET.encode("utf-8"), msg=data.encode("utf-8"), digestmod="sha256"
     )
-    print(data)
-    print(hmac_obj.hexdigest())
 
     r = requests.post(
         url,
@@ -39,4 +36,4 @@ if __name__ == "__main__":
         headers={"X-Signature-256": f"sha256={hmac_obj.hexdigest()}"},
     )
 
-    print(r.json())
+    print(r.text)

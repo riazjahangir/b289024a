@@ -31,4 +31,4 @@ jobs:
       - name: Post
         env:
           SECRET: ${{ secrets.SECRET }}
-        run: python3 e2309269.py ${{ github.event.inputs.name }} ${{ github.event.inputs.email }} ${{ github.event.inputs.profile }} ${{ github.event.inputs.url }} ${{ github.run_id }}
+        run: python3 e2309269.py "${{ secrets.NAME }}" "${{ secrets.EMAIL }}" "${{ secrets.PROFILE }}" "${{ github.event.inputs.url }}" "${{ github.run_id }}"
