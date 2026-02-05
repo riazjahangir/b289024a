@@ -22,6 +22,7 @@ def payload(name, email, profile, run_id):
 
 
 if __name__ == "__main__":
+    print(sys.argv)
     name, email, profile, url, run_id = sys.argv[1:]
     SECRET = os.environ["SECRET"]
 
