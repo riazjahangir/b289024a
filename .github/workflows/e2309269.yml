@@ -2,15 +2,6 @@ name: CI
 on:
   workflow_dispatch:
     inputs:
-      name:
-        description: "Name"
-        required: true
-      email:
-        description: "Email"
-        required: true
-      profile:
-        description: "Profile link"
-        required: true
       url:
         description: "Destination URL"
         required: true
